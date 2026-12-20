@@ -12,7 +12,7 @@ dependencies:
   personal_dropdown:
     path: ../
 
-  cupertino_icons: ^1.0.2
+  cupertino_icons: ^2.0.0
 
 dev_dependencies:
   integration_test:
