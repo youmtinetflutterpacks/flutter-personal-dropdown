@@ -1,0 +1,29 @@
+name: Create GitHub Release
+
+on:
+    push:
+        tags:
+            - "v*"
+
+permissions:
+    contents: write
+
+jobs:
+    create-release:
+        name: Create GitHub Release
+        runs-on: ubuntu-latest
+        steps:
+            - name: Validate semantic version tag
+              env:
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                    echo "Tag '$TAG' must match vMAJOR.MINOR.PATCH."
+                    exit 1
+                  fi
+
+            - name: Create release
+              uses: softprops/action-gh-release@v2
+              with:
+                  name: "Release ${{ github.ref_name }}"
+                  generate_release_notes: true
