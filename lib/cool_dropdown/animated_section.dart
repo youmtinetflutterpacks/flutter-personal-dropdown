@@ -4,14 +4,14 @@ class AnimatedSection extends StatefulWidget {
   final bool expand;
   final VoidCallback animationDismissed;
   final Widget child;
-  final double axisAlignment;
+  final AlignmentGeometry? alignmentGeometry;
   const AnimatedSection({
-    Key? key,
+    super.key,
     this.expand = false,
     required this.animationDismissed,
     required this.child,
-    required this.axisAlignment,
-  }) : super(key: key);
+    this.alignmentGeometry,
+  });
 
   @override
   State<AnimatedSection> createState() => _AnimatedSectionState();
@@ -69,7 +69,7 @@ class _AnimatedSectionState extends State<AnimatedSection> with SingleTickerProv
     return FadeTransition(
       opacity: animation,
       child: SizeTransition(
-        axisAlignment: widget.axisAlignment,
+        alignment: widget.alignmentGeometry,
         sizeFactor: animation,
         child: widget.child,
       ),

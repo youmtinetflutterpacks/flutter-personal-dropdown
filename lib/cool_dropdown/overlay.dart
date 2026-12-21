@@ -32,7 +32,7 @@ class _DropdownOverlay<T> extends StatefulWidget {
   final Color? itemBgColor;
 
   const _DropdownOverlay({
-    Key? key,
+    super.key,
     required this.items,
     required this.controller,
     required this.size,
@@ -51,7 +51,7 @@ class _DropdownOverlay<T> extends StatefulWidget {
     this.hideSelectedFieldWhenOpen = false,
     this.searchType,
     this.futureRequestDelay,
-  }) : super(key: key);
+  });
 
   @override
   _DropdownOverlayState<T> createState() => _DropdownOverlayState<T>();
@@ -203,7 +203,7 @@ class _DropdownOverlayState<T> extends State<_DropdownOverlay<T>> {
                   boxShadow: [
                     BoxShadow(
                       blurRadius: 24.0,
-                      color: (Theme.of(context).iconTheme.color ?? grey).withOpacity(.08),
+                      color: (Theme.of(context).iconTheme.color ?? grey).withValues(alpha: .08),
                       offset: _overlayShadowOffset,
                     ),
                   ],
@@ -213,7 +213,7 @@ class _DropdownOverlayState<T> extends State<_DropdownOverlay<T>> {
                   child: AnimatedSection(
                     animationDismissed: widget.hideOverlay,
                     expand: displayOverly,
-                    axisAlignment: displayOverlayBottom ? 1.0 : -1.0,
+                    alignmentGeometry: displayOverlayBottom ? Alignment.bottomCenter : Alignment.topCenter,
                     child: SizedBox(
                       key: key2,
                       height: items.length > 4

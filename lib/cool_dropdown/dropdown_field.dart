@@ -27,7 +27,7 @@ class _DropDownField<T> extends StatefulWidget {
   final Color? fillColor;
 
   const _DropDownField({
-    Key? key,
+    super.key,
     required this.controller,
     required this.onTap,
     this.onChanged,
@@ -41,7 +41,7 @@ class _DropDownField<T> extends StatefulWidget {
     this.errorBorderSide,
     this.borderRadius,
     this.fillColor,
-  }) : super(key: key);
+  });
 
   @override
   State<_DropDownField<T>> createState() => _DropDownFieldState<T>();

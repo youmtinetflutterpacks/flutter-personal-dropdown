@@ -11,7 +11,7 @@ class _ItemsList<T> extends StatelessWidget {
   final Widget Function(BuildContext context, T result) listItemBuilder;
 
   const _ItemsList({
-    Key? key,
+    super.key,
     required this.scrollController,
     required this.items,
     required this.excludeSelected,
@@ -20,7 +20,7 @@ class _ItemsList<T> extends StatelessWidget {
     required this.listItemBuilder,
     required this.padding,
     this.itemTextStyle,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +69,7 @@ class _SearchField<T> extends StatefulWidget {
   final bool Function(T item, String searchPrompt)? searchFunction;
 
   const _SearchField.forListData({
-    Key? key,
+    super.key,
     required this.items,
     required this.onSearchedItems,
     required this.searchFunction,
@@ -77,11 +77,10 @@ class _SearchField<T> extends StatefulWidget {
         futureRequest = defaultFutureRequest,
         futureRequestDelay = null,
         onFutureRequestLoading = null,
-        mayFoundResult = null,
-        super(key: key);
+        mayFoundResult = null;
 
   const _SearchField.forRequestData({
-    Key? key,
+    super.key,
     required this.items,
     required this.onSearchedItems,
     required this.futureRequest,
@@ -89,8 +88,7 @@ class _SearchField<T> extends StatefulWidget {
     required this.onFutureRequestLoading,
     required this.mayFoundResult,
     required this.searchFunction,
-  })  : searchType = SearchType.onRequestData,
-        super(key: key);
+  }) : searchType = SearchType.onRequestData;
 
   @override
   State<_SearchField<T>> createState() => _SearchFieldState<T>();
@@ -117,7 +115,7 @@ class _SearchFieldState<T> extends State<_SearchField<T>> {
     super.dispose();
   }
 
-  searchFunctionDefault(T item, String searchPrompt) {
+  bool searchFunctionDefault(T item, String searchPrompt) {
     /* return item.toLowerCase().contains(
             searchPrompt.toLowerCase(),
           ); */
@@ -200,21 +198,21 @@ class _SearchFieldState<T> extends State<_SearchField<T>> {
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide(
-              color: grey.withOpacity(.25),
+              color: grey.withValues(alpha: .25),
               width: 1,
             ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide(
-              color: grey.withOpacity(.25),
+              color: grey.withValues(alpha: .25),
               width: 1,
             ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide(
-              color: grey.withOpacity(.25),
+              color: grey.withValues(alpha: .25),
               width: 1,
             ),
           ),

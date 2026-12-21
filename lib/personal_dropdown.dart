@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'cool_dropdown/cool_dropdown.dart';
 export 'personal_dropdown.dart';
 part 'cool_dropdown/animated_section.dart';
@@ -46,7 +46,7 @@ class CustomDropdown<T> extends StatefulWidget {
   final Color? fillColor;
 
   CustomDropdown({
-    Key? key,
+    super.key,
     required this.items,
     required this.controller,
     required this.listItemBuilder,
@@ -76,11 +76,10 @@ class CustomDropdown<T> extends StatefulWidget {
         futureRequestDelay = null,
         canCloseOutsideBounds = true,
         searchFunction = null,
-        hideSelectedFieldWhenOpen = false,
-        super(key: key);
+        hideSelectedFieldWhenOpen = false;
 
   CustomDropdown.search({
-    Key? key,
+    super.key,
     required this.items,
     required this.listItemBuilder,
     required this.controller,
@@ -110,8 +109,7 @@ class CustomDropdown<T> extends StatefulWidget {
         ),
         futureRequest = null,
         searchType = SearchType.onListData,
-        futureRequestDelay = null,
-        super(key: key);
+        futureRequestDelay = null;
 
   const CustomDropdown.searchRequest({
     super.key,

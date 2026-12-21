@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:personal_dropdown/personal_dropdown.dart';
 
@@ -122,7 +122,6 @@ class _MyAppState extends State<MyApp> {
         surface: Colors.black,
       ),
       brightness: Brightness.dark,
-      dialogBackgroundColor: Colors.transparent,
       appBarTheme: const AppBarTheme(
         //color: Colo rs.black,
         elevation: 5,
@@ -132,6 +131,9 @@ class _MyAppState extends State<MyApp> {
           fontFamily: "WORK SANS",
           fontWeight: FontWeight.bold,
         ),
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: Colors.transparent,
       ),
       primaryTextTheme: const TextTheme(),
       inputDecorationTheme: () {
