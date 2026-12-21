@@ -18,21 +18,3 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-
-flutter:
-  plugin:
-    platforms:
-      android:
-        package: com.example.personal_dropdown
-        pluginClass: PersonalDropdownPlugin
-      ios:
-        pluginClass: PersonalDropdownPlugin
-      linux:
-        pluginClass: PersonalDropdownPlugin
-      macos:
-        pluginClass: PersonalDropdownPlugin
-      windows:
-        pluginClass: PersonalDropdownPluginCApi
-      web:
-        pluginClass: PersonalDropdownWeb
-        fileName: personal_dropdown_web.dart
